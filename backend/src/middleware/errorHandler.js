@@ -20,7 +20,6 @@ const errorHandler = (err, req, res, next) => {
     message = 'Request payload exceeds the 1MB allowed limit.';
   }
 
-  // Mongoose CastError (Invalid ObjectId)
   if (err.name === 'CastError') {
     statusCode = 400;
     errorCode = 'INVALID_RESOURCE_ID';
