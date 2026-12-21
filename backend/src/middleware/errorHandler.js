@@ -7,7 +7,6 @@ const errorHandler = (err, req, res, next) => {
   let errorCode = err.errorCode || 'INTERNAL_SERVER_ERROR';
   let message = err.message || 'An unexpected error occurred on the server.';
 
-  // EC-1.3: Handle Malformed JSON in Request Body
   if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
     statusCode = 400;
     errorCode = 'INVALID_JSON_BODY';
