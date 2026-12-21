@@ -51,7 +51,6 @@ const errorHandler = (err, req, res, next) => {
     message = 'Database temporarily unavailable. Please retry shortly.';
   }
 
-  // In development, log the full error for debugging
   if (process.env.NODE_ENV === 'development') {
     console.error(`[Error] ${errorCode} (${statusCode}):`, err);
   }
